@@ -14,6 +14,7 @@ Usage:
   python tools/build_location_data.py congo [--counts]
   python tools/build_location_data.py botswana <ne_50m_admin_0_countries.geojson>
   python tools/build_location_data.py countries amazon <ne_50m_admin_0_countries.geojson>
+  python tools/build_location_data.py countries fiji <ne_50m_admin_0_countries.geojson>
 """
 import io
 import json
@@ -121,7 +122,7 @@ def build_botswana(idx, countries_geojson):
 
 
 # (west, south, east, north): a few degrees around each basin of the navigability maps
-COUNTRY_BOXES = {"amazon": (-84, -24, -44, 9)}
+COUNTRY_BOXES = {"amazon": (-84, -24, -44, 9), "fiji": (176, -19.5, 180, -15.5)}
 
 
 def build_countries(region, countries_geojson):

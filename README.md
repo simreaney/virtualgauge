@@ -117,8 +117,9 @@ with its lowest, highest and latest level, range, index and band), a layer `port
 open in QGIS already coloured by their index. `levels=True` adds a table of every SWOT level (about 30 MB more).
 
 **As a web page.** `docs/navigability/` is the same map as a static site (plain HTML, CSS and JavaScript, Leaflet
-included — no build step, no server code), with a page for each basin: `index.html` the Congo and `amazon.html` the
-Amazon (all 16,957 SWOT reaches of the Amazon basin, from the Andes of Ecuador and Peru to the sea, with twelve river
+included — no build step, no server code), with a page for each basin: `index.html` the Congo, `amazon.html` the
+Amazon and `fiji.html` the Fiji basin (Viti Levu and Vanua Levu: 53 reaches, 46 with SWOT levels, the Rewa, Navua,
+Ba and Sigatoka rivers; `vg.river_survey("fiji")` gives the same in Python, in about a minute). The Amazon (all 16,957 SWOT reaches of the Amazon basin, from the Andes of Ecuador and Peru to the sea, with twelve river
 ports from Coca and Pucallpa to Santarém; `vg.river_survey("amazon")` gives the same in Python, after a download of
 about 45 minutes). It ships each reach's lowest and highest level, draws the map at once, then
 your browser asks Hydrocron for the SWOT levels measured since and updates the index, judging new levels with the same
@@ -127,9 +128,9 @@ language, an EN/FR switch, or `?lang=fr` in the address — and its *Download* b
 GeoPackage for QGIS, written in the browser with [sql.js](https://github.com/sql-js/sql.js) (included, loaded only
 then) and styled like the package's. To publish it on GitHub Pages: *Settings → Pages →
 Deploy from a branch →* `main`, folder `/docs`; the pages are then at `https://<user>.github.io/virtualgauge/navigability/`
-and `…/navigability/amazon.html`. To try them on your computer: `python -m http.server -d docs`, then open
+and `…/navigability/amazon.html` and `…/navigability/fiji.html`. To try them on your computer: `python -m http.server -d docs`, then open
 <http://localhost:8000/navigability/>. Rebuild their data now and then with `python tools/build_navigability_site.py`
-(both basins, about an hour; `… congo` or `… amazon` for one), so the ranges include new record levels.
+(all three basins, about an hour; `… congo`, `… amazon` or `… fiji` for one), so the ranges include new record levels.
 
 **Virtual atlas of the 30 largest river basins.** `docs/navigability/atlas.html` puts the thirty largest river basins
 of the world on one map and in one table (rank, outlet, area, reaches, median index today), and each basin has its own

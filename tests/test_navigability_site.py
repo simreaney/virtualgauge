@@ -105,6 +105,7 @@ PAGES.update({f"{region}.html": region for region in navigation.ATLAS_BASINS})  
 ATLAS_PAGE = "atlas.html"
 
 
+
 def _region(page):
     """The basin a page shows: its <html data-region="…">"""
     import re

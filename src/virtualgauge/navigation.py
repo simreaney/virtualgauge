@@ -78,6 +78,10 @@ REGIONS = {
                        ("Manaus", "Negro", 62281100021), ("Riberalta", "Beni", 62266300021),
                        ("Porto Velho", "Madeira", 62265300071), ("Itacoatiara", "Amazon", 62259000081),
                        ("Itaituba", "Tapajós", 62241500081), ("Santarém", "Amazon", 62251000011)]),
+    "fiji": dict(name=M("nv_region_fiji"), basin=552, main_start=55200000191, main_name=M("nv_main_fiji"),
+                 ports=[  # (name, river, SWOT reach): towns on the Rewa, Navua, Ba and Sigatoka rivers of Viti Levu
+                     ("Nausori", "Rewa", 55200000031), ("Navua", "Navua", 55200000631),
+                     ("Ba", "Ba", 55200000481), ("Sigatoka", "Sigatoka", 55200000363)]),
 }
 
 # The 30 largest river basins, each a set of Pfafstetter units of the SWORD reach index (the first 3 digits of a reach
