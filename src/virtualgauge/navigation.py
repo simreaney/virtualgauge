@@ -80,6 +80,21 @@ REGIONS = {
                        ("Itaituba", "Tapajós", 62241500081), ("Santarém", "Amazon", 62251000011)]),
 }
 
+# The 30 largest river basins, each a set of Pfafstetter units of the SWORD reach index (the first 3 digits of a reach
+# ID, or 2 digits where the whole unit is one basin). Ranked by the drainage area at the outlet in that index; the
+# units merged into a basin are the ones whose outlet is on the same river (see tools/build_atlas.py).
+ATLAS_BASINS = {
+    "nile": (172, 173), "mississippi": (741, 742, 743), "la_plata": (641, 642, 644),
+    "yenisei": (321, 322, 323), "ob": (311, 312, 313), "lena": (341, 342, 343), "niger": (141, 142, 143),
+    "yangtze": (433, 434, 435), "amur": (421, 422), "mackenzie": (821, 822), "ganges_brahmaputra": (452, 453),
+    "volga": (282, 283), "zambezi": (121, 122), "nelson": (711, 712), "st_lawrence": (724, 725),
+    "orinoco": (613, 615), "murray_darling": (563, 564, 568), "yukon": (812, 813), "danube": (226, 227),
+    "mekong": (441, 442), "indus": (456,), "tigris_euphrates": (294,), "orange": (127, 128), "columbia": (782,),
+    "kolyma": (351,), "yellow": (432,), "sao_francisco": (634, 635), "colorado": (771, 772, 774),
+}
+for _key, _codes in ATLAS_BASINS.items():
+    REGIONS[_key] = dict(name=M(f"nv_region_{_key}"), basin=_codes, ports=[])
+
 
 @dataclass(frozen=True)
 class SurveyParams:
@@ -145,7 +160,12 @@ def region_reach_list(region="congo", reach_ids=None, min_width_m=0):
     else:
         if region not in REGIONS:
             raise ValueError(f"Unknown region {region!r}. Known: {list(REGIONS)}, or give reach_ids=[...]")
-        d = idx[(idx.reach_id // 10**8 == REGIONS[region]["basin"]) & (idx.type != 6)]
+        codes = REGIONS[region]["basin"]
+        codes = codes if isinstance(codes, tuple) else (codes,)
+        unit = np.zeros(len(idx), dtype=np.int64)
+        for c in codes:                                       # 3-digit unit: first 3 of 11 digits; 2-digit: first 2
+            unit |= (idx.reach_id.to_numpy() // 10 ** (11 - len(str(c))) == c).astype(np.int64)
+        d = idx[(unit == 1) & (idx.type != 6)]
     if min_width_m:
         d = d[d.width_m >= min_width_m]
     return d.sort_values("reach_id").reset_index(drop=True)

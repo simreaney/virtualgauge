@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 30 largest river basins — virtual atlas · Les 30 plus grands bassins fluviaux</title>
+<meta name="description" content="Each basin has its own navigability map, the same as the Congo's: every river reach coloured by how high the water is today, between its lowest and highest level recorded by SWOT since 2023.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5cab'/%3E%3Cpath d='M5 21c4-6 7-6 11 0s7 6 11 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="atlas-page">
+<main class="atlas">
+  <header class="atlas-head">
+    <div class="head-top">
+      <p class="eyebrow"><span lang="en">Virtual atlas · SWOT satellite</span><span lang="fr">Atlas virtuel · satellite SWOT</span></p>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+        <button data-lang="fr" aria-pressed="false" lang="fr" title="Français">FR</button>
+      </div>
+    </div>
+    <h1><span lang="en">The 30 largest river basins</span><span lang="fr">Les 30 plus grands bassins fluviaux</span></h1>
+    <p class="lede"><span lang="en">Each basin has its own navigability map, the same as the Congo's: every river reach coloured by how high the water is today, between its lowest and highest level recorded by SWOT since 2023.</span><span lang="fr">Chaque bassin a sa carte de navigabilité, comme celle du Congo : chaque tronçon est coloré selon le niveau de l'eau aujourd'hui, entre son niveau le plus bas et le plus haut enregistrés par SWOT depuis 2023.</span></p>
+  </header>
+  <section class="atlas-map-wrap">
+    <div id="atlas-map" role="img" aria-label="Map of the outlets of the 30 basins; the colour is the median index today"></div>
+    <p class="hint"><span lang="en">Map of the outlets of the 30 basins; the colour is the median index today</span><span lang="fr">Carte des exutoires des 30 bassins ; la couleur est l'indice médian aujourd'hui</span></p>
+  </section>
+  <section class="atlas-table-wrap">
+    <table class="atlas-table">
+      <thead><tr><th scope="col" class="num"><span lang="en">Rank</span><span lang="fr">Rang</span></th><th scope="col"><span lang="en">Basin</span><span lang="fr">Bassin</span></th><th scope="col"><span lang="en">Outlet</span><span lang="fr">Exutoire</span></th><th scope="col" class="num"><span lang="en">Area (km²)</span><span lang="fr">Superficie (km²)</span></th><th scope="col" class="num"><span lang="en">Reaches</span><span lang="fr">Tronçons</span></th><th scope="col" class="num"><span lang="en">Median index</span><span lang="fr">Indice médian</span></th><th scope="col" class="num"><span lang="en">SWOT since</span><span lang="fr">SWOT depuis</span></th></tr></thead>
+      <tbody>
+                <tr><td class="num">1</td><td><a href="nile.html"><span lang="en">Nile basin</span><span lang="fr">Bassin du Nil</span></a></td><td><span lang="en">Rosetta Branch</span><span lang="fr">Rosetta Branch</span></td><td class="num">3 068 000</td><td class="num">1 954</td><td class="num"><span lang="en">25</span><span lang="fr">25</span></td><td class="num">2023–2026</td></tr>
+      </tbody>
+    </table>
+    <p class="hint"><span lang="en">The basins are the largest river basins of the SWORD reach database, ranked by the drainage area at their outlet (the reach index bundled with virtualgauge). Each page is a static copy of the Congo map, judged in the browser with SWOT levels from Hydrocron. Data: SWOT L2 HR RiverSP Version D (NASA/CNES, PO.DAAC); river network: SWORD v17b; country outlines: Natural Earth (public domain).</span><span lang="fr">Les bassins sont les plus grands bassins fluviaux de la base de tronçons SWORD, classés par la surface drainée à leur exutoire (l'index de tronçons fourni avec virtualgauge). Chaque page est une copie de la carte du Congo, jugée dans le navigateur avec les niveaux SWOT de Hydrocron. Données : SWOT L2 HR RiverSP version D (NASA/CNES, PO.DAAC) ; réseau : SWORD v17b ; contours des pays : Natural Earth (domaine public).</span></p>
+  </section>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="atlas.js"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from virtualgauge import navigation
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 DAYS = 60                # the levels of the last 60 days of the record are given to the page as 'new'
@@ -99,6 +101,8 @@ def test_page_geopackage_opens_like_the_package(tmp_path, lang):
 
 SITE = ROOT / "docs" / "navigability"
 PAGES = {"index.html": "congo", "amazon.html": "amazon"}
+PAGES.update({f"{region}.html": region for region in navigation.ATLAS_BASINS})  # the other 28
+ATLAS_PAGE = "atlas.html"
 
 
 def _region(page):
@@ -118,12 +122,30 @@ def test_one_page_per_basin():
         assert _region(page) == region and region in navigation.REGIONS
         skeleton[name] = re.findall(r'\s(?:id|data-i18n(?:-html|-aria)?)="([^"]+)"', page)
         data = json.loads((SITE / "data" / f"{region}.json").read_text())
-        assert data["region"] == region and len(data["reaches"]["id"]) > 1000
+        assert data["region"] == region and len(data["reaches"]["id"]) > 400
         assert {p["reach_id"] for p in data["ports"]} <= set(data["reaches"]["id"])
         outline = json.loads((SITE / "data" / f"{region}_countries.geojson").read_text())
-        assert outline["type"] == "FeatureCollection" and len(outline["features"]) > 5
+        assert outline["type"] == "FeatureCollection" and len(outline["features"]) >= 1
     assert len(set(map(tuple, skeleton.values()))) == 1, "the pages differ in more than their basin's words"
-    assert sorted(p.name for p in SITE.glob("*.html")) == sorted(PAGES)
+    assert sorted(p.name for p in SITE.glob("*.html")) == sorted([*PAGES, ATLAS_PAGE])
+
+
+def test_atlas_lists_every_basin():
+    """The atlas has one row and one map marker per basin, each linked to a page that exists, largest first."""
+    import re
+    from virtualgauge import navigation
+    atlas = json.loads((SITE / "data" / "atlas.json").read_text())
+    basins = atlas["basins"]
+    assert {b["key"] for b in basins} == {"congo", "amazon", *navigation.ATLAS_BASINS}
+    assert [b["rank"] for b in basins] == list(range(1, len(basins) + 1))
+    assert [b["area_km2"] for b in basins] == sorted((b["area_km2"] for b in basins), reverse=True)
+    for b in basins:
+        assert (SITE / b["href"]).exists(), b["href"]
+        assert -90 <= b["outlet"]["lat"] <= 90 and -180 <= b["outlet"]["lon"] <= 180
+    page = (SITE / ATLAS_PAGE).read_text()
+    assert len(re.findall(r"<tr><td class=\"num\">\d+</td>", page)) == len(basins)
+    assert 'id="atlas-map"' in page and 'src="atlas.js"' in page
+    assert (SITE / "regions.js").exists()
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
