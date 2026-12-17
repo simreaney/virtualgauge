@@ -98,7 +98,7 @@ def test_page_geopackage_opens_like_the_package(tmp_path, lang):
 
 
 SITE = ROOT / "docs" / "navigability"
-PAGES = {"index.html": "congo", "amazon.html": "amazon"}
+PAGES = {"index.html": "congo", "amazon.html": "amazon", "fiji.html": "fiji"}
 
 
 def _region(page):
@@ -118,10 +118,10 @@ def test_one_page_per_basin():
         assert _region(page) == region and region in navigation.REGIONS
         skeleton[name] = re.findall(r'\s(?:id|data-i18n(?:-html|-aria)?)="([^"]+)"', page)
         data = json.loads((SITE / "data" / f"{region}.json").read_text())
-        assert data["region"] == region and len(data["reaches"]["id"]) > 1000
+        assert data["region"] == region and len(data["reaches"]["id"]) > 40
         assert {p["reach_id"] for p in data["ports"]} <= set(data["reaches"]["id"])
         outline = json.loads((SITE / "data" / f"{region}_countries.geojson").read_text())
-        assert outline["type"] == "FeatureCollection" and len(outline["features"]) > 5
+        assert outline["type"] == "FeatureCollection" and len(outline["features"]) >= 1
     assert len(set(map(tuple, skeleton.values()))) == 1, "the pages differ in more than their basin's words"
     assert sorted(p.name for p in SITE.glob("*.html")) == sorted(PAGES)
 
