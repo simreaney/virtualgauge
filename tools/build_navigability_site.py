@@ -4,7 +4,7 @@ Usage: python tools/build_navigability_site.py [congo|amazon ...] [cache folder]
        (default: every basin with a page; cache ./cache)
 
 Each page shows the navigability index of every SWOT reach of one basin: index.html the Congo, amazon.html the
-Amazon. This tool does the slow part once: it downloads (or updates) the whole SWOT record of the basin (about
+Amazon, fiji.html the Fiji (Viti Levu and Vanua Levu). This tool does the slow part once: it downloads (or updates) the whole SWOT record of the basin (about
 10 minutes for the Congo, 45 for the Amazon), cleans it and writes, for every reach, its place on the map, the lowest
 and highest level recorded, and what the page needs to judge new levels with the same rules as the package
 (docs/navigability/data/<basin>.json: about 1.5 MB for the Congo, 6 MB for the Amazon), with the basin's country
@@ -114,7 +114,7 @@ def qgis_styles():
     return {"geometry_column": geopackage.GEOM, "reaches": reaches, "ports": geopackage.ports_style()}
 
 
-PAGES = ("congo", "amazon")     # the basins with a page (each a key of navigation.REGIONS)
+PAGES = ("congo", "amazon", "fiji")     # the basins with a page (each a key of navigation.REGIONS)
 
 
 def main(regions=PAGES, cache="cache", download=True):
