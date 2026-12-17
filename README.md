@@ -132,6 +132,21 @@ and `…/navigability/amazon.html` and `…/navigability/fiji.html`. To try them
 <http://localhost:8000/navigability/>. Rebuild their data now and then with `python tools/build_navigability_site.py`
 (all three basins, about an hour; `… congo`, `… amazon` or `… fiji` for one), so the ranges include new record levels.
 
+**Virtual atlas of the 30 largest river basins.** `docs/navigability/atlas.html` puts the thirty largest river basins
+of the world on one map and in one table (rank, outlet, area, reaches, median index today), and each basin has its own
+page of the same kind as the Congo's: `nile.html`, `mississippi.html`, `la_plata.html`, `yenisei.html`… (`index.html` is
+the Congo, `amazon.html` the Amazon). The basins are the largest of the SWORD reach database, ranked by the drainage area
+at their outlet (`navigation.ATLAS_BASINS`). `python tools/build_navigability_site.py` builds every page and the atlas
+(the SWOT records of the 28 new basins take about two hours to download the first time, from Hydrocron, and are then
+kept in `cache/`); `python tools/build_navigability_site.py nile` builds one basin.
+
+**Atlas virtuel des 30 plus grands bassins fluviaux.** `docs/navigability/atlas.html` présente les trente plus grands
+bassins fluviaux du monde sur une carte et dans un tableau (rang, exutoire, superficie, tronçons, indice médian
+aujourd'hui), et chaque bassin a sa propre page, comme celle du Congo : `nile.html`, `mississippi.html`,
+`la_plata.html`, `yenisei.html`… (`index.html` pour le Congo, `amazon.html` pour l'Amazone). Les bassins sont les plus
+grands de la base de tronçons SWORD, classés par la surface drainée à leur exutoire (`navigation.ATLAS_BASINS`).
+`python tools/build_navigability_site.py` construit toutes les pages et l'atlas ; `… nile` construit un seul bassin.
+
 ## The `virtualgauge` package · Le package `virtualgauge`
 
 ```python

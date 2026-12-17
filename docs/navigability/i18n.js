@@ -5,6 +5,8 @@
 // Language: ?lang=fr or ?lang=en in the address, else the reader's last choice on this page, else the language of
 // the web browser: French if it is French, English otherwise.
 
+import { ATLAS_STRINGS } from "./regions.js";     // the words of the other largest basins (tools/build_navigability_site.py)
+
 export const STRINGS = {
   en: {
     locale: "en-GB",
@@ -147,6 +149,7 @@ export const STRINGS = {
 // The words that differ from basin to basin. Each page names its basin in <html data-region="…">, which is also the
 // name of its data file (data/<region>.json) and its key in src/virtualgauge/navigation.py REGIONS.
 export const REGION_STRINGS = {
+  ...ATLAS_STRINGS,
   congo: {
     en: {
       title: "Congo basin navigability — live from SWOT",

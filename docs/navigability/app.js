@@ -493,6 +493,7 @@ async function main() {
     return;
   }
   P = data.params;
+  if (!data.ports.length) document.querySelector('[aria-labelledby="h-ports"]').hidden = true;   // no river ports here
   reaches = unpack(data);
   byId = new Map(reaches.map((r) => [r.id, r]));
   reaches.forEach(rate);
