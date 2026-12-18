@@ -97,8 +97,6 @@ def figures():
     vg.set_language("both")
     congo = vg.build_station("congo_kinshasa")
     congo.levels().save(OUT / "congo_levels.png", dpi=DPI)
-    congo.rating(exclude_months=[3, 4, 5, 6]).save(OUT / "congo_rating.png", dpi=DPI)
-    congo.discharge().save(OUT / "congo_discharge.png", dpi=DPI)
     vg.compare_stations(["okavango_mohembo", "okavango_seronga", "chobe_kasane", "zambezi_kazungula"]).save(
         OUT / "botswana_levels.png", dpi=DPI)
 
