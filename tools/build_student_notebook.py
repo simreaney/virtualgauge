@@ -63,8 +63,8 @@ cells.append(nbf.v4.new_markdown_cell(r"""
 **Start here · Commencez ici :** menu **Run ▸ Run all** (Colab: **Runtime ▸ Run all**), then read from the top.
 Menu **Run ▸ Run all** (Colab : **Exécution ▸ Tout exécuter**), puis lisez depuis le début.
 
-Every result comes from **real** satellite and model data (downloaded 3 November 2026 and shipped with the `virtualgauge` package, so it works offline). About 90 minutes.
-Tous les résultats viennent de **vraies** données satellitaires et de modèle (téléchargées le 3 novembre 2026 et fournies avec le package `virtualgauge`, donc utilisables hors ligne). Environ 90 minutes.
+Every result comes from **real** satellite data (downloaded 3 November 2026 and shipped with the `virtualgauge` package, so it works offline). About 90 minutes.
+Tous les résultats viennent de **vraies** données satellitaires (téléchargées le 3 novembre 2026 et fournies avec le package `virtualgauge`, donc utilisables hors ligne). Environ 90 minutes.
 
 ✏️ a line you can change · une ligne à modifier — 🧪 try it · à vous — 💬 questions to discuss · questions à discuter
 
@@ -153,44 +153,6 @@ ask(["When are the lowest and highest levels of the year?", "Something unusual h
     ["Quand surviennent les niveaux les plus bas et les plus hauts de l'année ?", "Quelque chose d'inhabituel s'est produit fin 2023 — que voyez-vous ?", "Un décalage estimé sur seulement 5 paires est-il fiable ?"])
 
 # ------------------------------------------------------------------------------------------------------------------
-part("From level to discharge", "Du niveau au débit",
-   """
-A **rating curve** turns water level into discharge: **Q = a · (h − h₀)ᵇ**. To fit it we need discharge on the days
-the satellites looked. With no open gauge data for these years, we use the **GEOGloWS model** — and we must check it.
-""",
-   """
-Une **courbe de tarage** transforme le niveau en débit : **Q = a · (h − h₀)ᵇ**. Pour l'ajuster, il faut des débits aux
-dates des passages. Sans données de station ouvertes pour ces années, on utilise le **modèle GEOGloWS** — et il faut le vérifier.
-""")
-section("The reference discharge", "Le débit de référence")
-code("congo.reference_discharge()")
-ask(["The automatic river lookup found a river with about 1 m³/s. Why is that a problem?"],
-    ["La recherche automatique a trouvé une rivière d'environ 1 m³/s. Pourquoi est-ce un problème ?"])
-section("The rating curve", "La courbe de tarage")
-code("congo.rating()")
-ask(["What does the warning “b is at its limit” tell you?", "Is NSE = 0.47 good enough for a flow gauge?"],
-    ["Que vous dit l'avertissement « b est à sa limite » ?", "Un NSE de 0,47 suffit-il pour une station de débit ?"])
-section("Which months fit?", "Quels mois s'ajustent ?")
-code("congo.residuals_by_month()")
-ask(["Kinshasa's level is controlled by rock rapids just downstream, which do not move. So is this seasonal pattern caused by the river, or by the model?"],
-    ["Le niveau à Kinshasa est contrôlé par des rapides rocheux juste en aval, qui ne bougent pas. Cette structure saisonnière vient-elle du fleuve ou du modèle ?"])
-
-md(None, "Leave out the months where the model disagrees with the satellites, and fit again:",
-   "Excluez les mois où le modèle contredit les satellites, et ajustez à nouveau :")
-code("congo.rating(exclude_months=[3, 4, 5, 6])   # ✏️ try other months · essayez d'autres mois")
-section("Test on years not used for fitting", "Test sur des années non utilisées")
-code('congo.split_test("2025-01-01")')
-ask(["The curve fits the earlier years well. Why is it worse on 2025–2026?", "What do we lose by leaving months out?"],
-    ["La courbe s'ajuste bien aux premières années. Pourquoi est-elle moins bonne en 2025–2026 ?", "Que perd-on en excluant des mois ?"])
-section("Discharge and export", "Débit et export")
-code("congo.discharge()")
-ask(["The long-term mean flow measured at Kinshasa since 1903 is about 40,000 m³/s. How does our virtual gauge compare, and why?"],
-    ["Le débit moyen mesuré à Kinshasa depuis 1903 est d'environ 40 000 m³/s. Comment notre station virtuelle se compare-t-elle, et pourquoi ?"])
-md(None, "Save the result as a CSV file for your agency (folder `outputs/`). On Colab use `congo.export(download=True)`.",
-   "Enregistrez le résultat en CSV pour votre service (dossier `outputs/`). Sur Colab, utilisez `congo.export(download=True)`.")
-code("congo.export()")
-
-# ------------------------------------------------------------------------------------------------------------------
 part("The Rewa, Fiji", "La Rewa, Fidji",
    "The same method on a river 100–400 m wide, with cyclone floods that last hours to days, and a tidal lower course.",
    "La même méthode sur une rivière de 100 à 400 m de large, avec des crues cycloniques de quelques heures à quelques jours, et un cours inférieur soumis à la marée.")
@@ -206,32 +168,28 @@ ask(["Some very high SWOT values were removed because they were higher than the 
     ["Des valeurs SWOT très hautes ont été retirées car plus hautes que le tronçon amont. Vraies crues ou erreurs ?"])
 section("Three reaches, from the tide upstream", "Trois tronçons, de la marée vers l'amont")
 code("rewa.compare_reaches()")
-ask(["Nausori stays between about 0.2 and 1.7 m all year. Why?", "Where would you put a virtual station to estimate discharge?"],
-    ["Nausori reste entre environ 0,2 et 1,7 m toute l'année. Pourquoi ?", "Où placeriez-vous une station virtuelle pour estimer le débit ?"])
+ask(["Nausori stays between about 0.2 and 1.7 m all year. Why?", "Where would you put a virtual station to monitor the river's level?"],
+    ["Nausori reste entre environ 0,2 et 1,7 m toute l'année. Pourquoi ?", "Où placeriez-vous une station virtuelle pour suivre le niveau de la rivière ?"])
 section("Will a satellite see the flood?", "Un satellite verra-t-il la crue ?")
 code("vg.flood_catch(congo, rewa)")
 ask(["What chance does a satellite have of seeing a 1-day cyclone flood? And a 30-day Congo flood?", "What does this mean for flood warning?"],
     ["Quelle chance un satellite a-t-il de voir une crue cyclonique d'un jour ? Et une crue du Congo de 30 jours ?", "Qu'est-ce que cela signifie pour l'alerte aux crues ?"])
-section("Why no discharge?", "Pourquoi pas de débit ?")
-code("rewa.rating()")
 section("Try it: no slope correction", "À vous : sans correction de pente",
-        "🧪 Switch the slope correction off for the Rewa and compare the levels with the ones in 3.1.",
-        "🧪 Désactivez la correction de pente pour la Rewa et comparez avec les niveaux de 3.1.")
+        "🧪 Switch the slope correction off for the Rewa and compare the levels with the ones in 2.1.",
+        "🧪 Désactivez la correction de pente pour la Rewa et comparez avec les niveaux de 2.1.")
 code('vg.build_station("rewa_fiji", slope_correction=False).levels()   # ✏️')
 
 # ------------------------------------------------------------------------------------------------------------------
 part("Explore the settings", "Explorer les réglages",
    """
-Move the sliders and click the months. Three tasks:
+Move the sliders. Two tasks:
 1. Choose the Rewa and set **ICESat-2 max cloud** to 0. How many levels are left?
 2. Set the **up/downstream tolerance** to 2 m. Do the impossible "floods" come back?
-3. For Kinshasa, add March–June back one month at a time. What happens to *b* and the curve?
 """,
    """
-Déplacez les curseurs et cliquez sur les mois. Trois tâches :
+Déplacez les curseurs. Deux tâches :
 1. Choisissez la Rewa et mettez **ICESat-2 nuages max** à 0. Combien de niveaux restent-ils ?
 2. Mettez la **tolérance amont/aval** à 2 m. Les « crues » impossibles reviennent-elles ?
-3. Pour Kinshasa, remettez mars à juin un mois à la fois. Que deviennent *b* et la courbe ?
 """)
 code("vg.explore()")
 
@@ -253,10 +211,8 @@ section("The Congo basin", "Le bassin du Congo",
         "Chaque point est un tronçon SWOT du Congo et de ses grands affluents — une station virtuelle possible. Les points foncés ont plus de niveaux SWOT valides.")
 code("vg.explore_map()")
 ask(["Click the orange pins from Kindu down to Kinshasa. How does the range of water levels change downstream?",
-     "Open the Discharge tab for the Ubangi at Bangui. Which reference is used, and how well does the curve fit?",
      "In the Settings tab, switch the water-flows-downhill check off. What changes?"],
     ["Cliquez sur les épingles orange de Kindu jusqu'à Kinshasa. Comment l'amplitude des niveaux change-t-elle vers l'aval ?",
-     "Ouvrez l'onglet Débit pour l'Oubangui à Bangui. Quelle référence est utilisée, et la courbe est-elle bien ajustée ?",
      "Dans l'onglet Réglages, désactivez le contrôle amont/aval. Qu'est-ce qui change ?"])
 section("Down the river", "Le long du fleuve",
    "Water levels at seven stations, from the upper Congo (Lualaba at Kindu) to Kinshasa. Each panel shows the level minus its median.",
@@ -280,11 +236,11 @@ sont inclus, pour montrer les fleuves frontaliers. Les petites rivières comme l
 figurent pas dans la base de rivières de SWOT.
 """)
 code('vg.explore_map("botswana")')
-ask(["Open the Okavango at Mohembo, then its Discharge tab. How does the model's mean flow compare with the mean measured at Mohembo? What would you tell a water manager who used these discharges?",
-     "The Chobe at Kasane has no Discharge curve. Read the explanation, then compare its Levels tab with the Zambezi at Kazungula, 10 km away.",
+ask(["Open the Okavango at Mohembo, then its Levels tab. How large is its yearly rise? What would you tell a water manager who wanted to know when the flood arrives?",
+     "Compare the Levels tab of the Chobe at Kasane with the Zambezi at Kazungula, 10 km away. What is similar, and what is different?",
      "Most Botswana dots are dark, even on narrow rivers. Does many SWOT levels always mean good levels? (Look at the Limpopo.)"],
-    ["Ouvrez l'Okavango à Mohembo, puis son onglet Débit. Comment le débit moyen du modèle se compare-t-il à la moyenne mesurée à Mohembo ? Que diriez-vous à un gestionnaire de l'eau qui utiliserait ces débits ?",
-     "Le Chobe à Kasane n'a pas de courbe de débit. Lisez l'explication, puis comparez son onglet Niveaux avec le Zambèze à Kazungula, à 10 km.",
+    ["Ouvrez l'Okavango à Mohembo, puis son onglet Niveaux. Quelle est sa montée annuelle ? Que diriez-vous à un gestionnaire de l'eau qui veut savoir quand la crue arrive ?",
+     "Comparez l'onglet Niveaux du Chobe à Kasane avec le Zambèze à Kazungula, à 10 km. Qu'ont-ils de semblable, et qu'ont-ils de différent ?",
      "La plupart des points du Botswana sont foncés, même sur des rivières étroites. Beaucoup de niveaux SWOT veut-il toujours dire de bons niveaux ? (Regardez le Limpopo.)"])
 section("The Okavango, the Chobe and the Zambezi", "L'Okavango, le Chobe et le Zambèze",
    "The Okavango as it enters Botswana (Mohembo), at the end of the Panhandle (Seronga) and where the Delta opens out (Gunotsoga); the Zambezi and the Chobe where they meet at Kazungula.",
@@ -292,20 +248,20 @@ section("The Okavango, the Chobe and the Zambezi", "L'Okavango, le Chobe et le Z
 code('vg.compare_stations(["okavango_mohembo", "okavango_seronga", "okavango_gunotsoga", "zambezi_kazungula",\n                     "chobe_kasane"])')
 ask(["Which year had almost no flood on the Zambezi and the Chobe? What happened in southern Africa that year?",
      "The Okavango's yearly rise shrinks from about 2.4 m at Mohembo to 1.9 m at Seronga and 0.6 m at Gunotsoga, and peaks a month later. Where does the water go?",
-     "The Chobe stays flat while the Zambezi is low, then rises with it. What does that mean for a rating curve at Kasane?"],
+     "The Chobe stays flat while the Zambezi is low, then rises with it. What could explain this?"],
     ["Quelle année le Zambèze et le Chobe n'ont-ils presque pas eu de crue ? Que s'est-il passé en Afrique australe cette année-là ?",
      "La montée annuelle de l'Okavango passe d'environ 2,4 m à Mohembo à 1,9 m à Seronga et 0,6 m à Gunotsoga, et culmine un mois plus tard. Où va l'eau ?",
-     "Le Chobe reste plat quand le Zambèze est bas, puis monte avec lui. Qu'est-ce que cela implique pour une courbe de tarage à Kasane ?"])
+     "Le Chobe reste plat quand le Zambèze est bas, puis monte avec lui. Qu'est-ce qui peut expliquer cela ?"])
 section("Down the Limpopo", "Le long du Limpopo",
    "The Limpopo is Botswana's border with South Africa and flows only part of the year. From Martin's Drift down to Pont Drift, with the Shashe — on the border with Zimbabwe — which joins it just below the Pont Drift station.",
    "Le Limpopo forme la frontière du Botswana avec l'Afrique du Sud et ne coule qu'une partie de l'année. De Martin's Drift jusqu'à Pont Drift, avec la Shashe — à la frontière du Zimbabwe — qui le rejoint juste en aval de la station de Pont Drift.")
 code('vg.compare_stations(["limpopo_martinsdrift", "limpopo_zanzibar", "shashe_tuli", "limpopo_pontdrift"])')
-ask(["The Limpopo stations rise in January; the Okavango in 5.4 peaks in April–May. Why are the seasons so different on two rivers of the same country?",
+ask(["The Limpopo stations rise in January; the Okavango in 4.4 peaks in April–May. Why are the seasons so different on two rivers of the same country?",
      "Which panels look like a river rising and falling, and which look like noise? Compare Zanzibar with Pont Drift.",
-     "Open the Agreement tab for the Shashe and for Pont Drift on the map in 5.3: the two satellites differ by about 4 m and 2 m. What could each one be measuring when the sand bed is almost dry?"],
-    ["Les stations du Limpopo montent en janvier ; l'Okavango en 5.4 culmine en avril–mai. Pourquoi les saisons sont-elles si différentes sur deux fleuves du même pays ?",
+     "Open the Agreement tab for the Shashe and for Pont Drift on the map in 4.3: the two satellites differ by about 4 m and 2 m. What could each one be measuring when the sand bed is almost dry?"],
+    ["Les stations du Limpopo montent en janvier ; l'Okavango en 4.4 culmine en avril–mai. Pourquoi les saisons sont-elles si différentes sur deux fleuves du même pays ?",
      "Quels panneaux ressemblent à une rivière qui monte et descend, et lesquels à du bruit ? Comparez Zanzibar et Pont Drift.",
-     "Ouvrez l'onglet Accord de la Shashe et de Pont Drift sur la carte de 5.3 : les deux satellites diffèrent d'environ 4 m et 2 m. Que pourrait mesurer chacun quand le lit de sable est presque à sec ?"])
+     "Ouvrez l'onglet Accord de la Shashe et de Pont Drift sur la carte de 4.3 : les deux satellites diffèrent d'environ 4 m et 2 m. Que pourrait mesurer chacun quand le lit de sable est presque à sec ?"])
 
 section("Any river in the world", "N'importe quelle rivière du monde",
         """
@@ -325,12 +281,10 @@ code('vg.explore_map("world")')
 ask(["Zoom in on your own country. Which rivers have SWOT reaches? Click one near a gauge you know (internet needed).",
      "Open two examples on different continents. Which has the biggest seasonal range, and in which months does each peak?",
      "Which example does SWOT see most often (Levels tab)? Why might rivers far from the equator be seen more often?",
-     "For an example with a Discharge tab, is the curve good enough to replace a ground gauge? What would you check first?",
      "Open the Karnali (Nepal) and the Cimanuk (West Java). When is each river highest, and why? Why does the Cimanuk stay near 24 m in the dry season — and what happened at the end of 2023?"],
     ["Zoomez sur votre propre pays. Quelles rivières ont des tronçons SWOT ? Cliquez sur l'un d'eux près d'une station que vous connaissez (internet nécessaire).",
      "Ouvrez deux exemples sur des continents différents. Lequel a la plus grande amplitude saisonnière, et en quels mois chacun culmine-t-il ?",
      "Quel exemple SWOT voit-il le plus souvent (onglet Niveaux) ? Pourquoi les rivières loin de l'équateur seraient-elles vues plus souvent ?",
-     "Pour un exemple avec un onglet Débit, la courbe suffit-elle pour remplacer une station au sol ? Que vérifieriez-vous d'abord ?",
      "Ouvrez la Karnali (Népal) et la Cimanuk (Java occidental). Quand chaque rivière est-elle au plus haut, et pourquoi ? Pourquoi la Cimanuk reste-t-elle vers 24 m en saison sèche — et que s'est-il passé fin 2023 ?"])
 
 section("Straight to your region", "Directement à votre région",
@@ -343,7 +297,6 @@ part("Summary", "Résumé",
    """
 - Satellites give water levels above the **EGM2008 geoid**; your gauge reads from its own zero.
 - **Cleaning** makes the station: a narrow water mask, slope correction, and the "water flows downhill" check.
-- A rating curve is only as good as its **reference discharge** — and satellite levels can expose a biased model.
 - Large, slow rivers suit altimetry; small, flashy, tidal rivers still need ground gauges.
 
 For the full method and code, see the trainer notebook `Virtual_River_Gauges_DRC_Fiji.ipynb`.
@@ -351,7 +304,6 @@ For the full method and code, see the trainer notebook `Virtual_River_Gauges_DRC
    """
 - Les satellites donnent des niveaux au-dessus du **géoïde EGM2008** ; votre échelle lit depuis son propre zéro.
 - Le **nettoyage** fait la station : masque d'eau étroit, correction de pente, et contrôle « l'eau descend ».
-- Une courbe de tarage ne vaut que son **débit de référence** — et les niveaux satellitaires peuvent révéler un modèle biaisé.
 - Les grands fleuves lents se prêtent à l'altimétrie ; les petites rivières rapides et à marée ont toujours besoin de stations au sol.
 
 Pour la méthode complète et le code, voir le notebook formateur `Virtual_River_Gauges_DRC_Fiji.ipynb`.
