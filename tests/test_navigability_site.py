@@ -101,9 +101,10 @@ def test_page_geopackage_opens_like_the_package(tmp_path, lang):
 
 SITE = ROOT / "docs" / "navigability"
 PAGES = {"congo.html": "congo", "amazon.html": "amazon"}
-PAGES.update({f"{region}.html": region for region in navigation.ATLAS_BASINS})  # the other 29 (Fiji included)
+PAGES.update({f"{region}.html": region for region in (*navigation.ATLAS_BASINS, *navigation.ATLAS_EXTRA)})  # the other 30 (Fiji included)
 ATLAS_PAGE = "atlas.html"
 FRONT_PAGE = "index.html"
+
 
 
 def _region(page):
@@ -149,7 +150,7 @@ def test_atlas_lists_every_basin():
     from virtualgauge import navigation
     atlas = json.loads((SITE / "data" / "atlas.json").read_text())
     basins = atlas["basins"]
-    assert {b["key"] for b in basins} == {"congo", "amazon", *navigation.ATLAS_BASINS}
+    assert {b["key"] for b in basins} == {"congo", "amazon", *navigation.ATLAS_BASINS, *navigation.ATLAS_EXTRA}
     assert [b["rank"] for b in basins] == list(range(1, len(basins) + 1))
     assert [b["area_km2"] for b in basins] == sorted((b["area_km2"] for b in basins), reverse=True)
     for b in basins:

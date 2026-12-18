@@ -182,6 +182,22 @@ export const REGION_STRINGS = {
       otherBasin: 'La même carte pour le <a href="congo.html">bassin du Congo</a>.',
     },
   },
+  fiji: {
+    en: {
+      title: "Fiji basin navigability — live from SWOT",
+      description: "How navigable are the rivers of the Fiji basin today? A navigability index for 53 river reaches, updated in your browser from the latest SWOT satellite water levels.",
+      eyebrow: "Fiji basin · SWOT satellite",
+      mapLabel: "Map of the navigability index of the Fiji basin",
+      otherBasin: 'The same map for the <a href="congo.html">Congo basin</a> and the <a href="amazon.html">Amazon basin</a>.',
+    },
+    fr: {
+      title: "Navigabilité du bassin des Fidji — en direct depuis SWOT",
+      description: "Les rivières du bassin des Fidji sont-elles navigables aujourd'hui ? Un indice de navigabilité pour 53 tronçons de rivière, mis à jour dans votre navigateur à partir des derniers niveaux d'eau du satellite SWOT.",
+      eyebrow: "Bassin des Fidji · satellite SWOT",
+      mapLabel: "Carte de l'indice de navigabilité du bassin des Fidji",
+      otherBasin: 'La même carte pour le <a href="congo.html">bassin du Congo</a> et le <a href="amazon.html">bassin de l\'Amazone</a>.',
+    },
+  },
 };
 
 const SAVED = "vg-navigability-lang";

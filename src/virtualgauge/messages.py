@@ -437,8 +437,9 @@ MESSAGES = {
     "nv_region_yellow": ("Yellow River basin", "Bassin du fleuve Jaune"),
     "nv_region_sao_francisco": ("São Francisco basin", "Bassin du São Francisco"),
     "nv_region_colorado": ("Colorado basin", "Bassin du Colorado"),
-    "nv_region_fiji": ("Fiji", "Fidji"),
     "nv_main_amazon": ("the Ucayali and the Amazon", "de l'Ucayali et de l'Amazone"),
+    "nv_region_fiji": ("Fiji basin", "Bassin des Fidji"),
+    "nv_main_fiji": ("the Rewa", "de la Rewa"),
     "nv_main_default": ("the main river", "du cours principal"),
     # download · téléchargement
     "nv_downloading": ("Downloading the SWOT record of {n} reaches from Hydrocron, {workers} at a time (about {min} min; {saved} reaches saved recently are not downloaded again). If it stops, run the cell again: it continues where it stopped.",

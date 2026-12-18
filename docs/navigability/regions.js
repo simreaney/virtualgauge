@@ -450,17 +450,17 @@ export const ATLAS_STRINGS = {
   },
   "fiji": {
     "en": {
-      "title": "Fiji navigability — live from SWOT",
-      "description": "How navigable are the rivers of the Fiji today? A navigability index for 53 river reaches, updated in your browser from the latest SWOT satellite water levels.",
-      "eyebrow": "Fiji · SWOT satellite",
-      "mapLabel": "Map of the navigability index of the Fiji",
+      "title": "Fiji basin navigability — live from SWOT",
+      "description": "How navigable are the rivers of the Fiji basin today? A navigability index for 53 river reaches, updated in your browser from the latest SWOT satellite water levels.",
+      "eyebrow": "Fiji basin · SWOT satellite",
+      "mapLabel": "Map of the navigability index of the Fiji basin",
       "otherBasin": "The <a href=\"atlas.html\">atlas of the river basins</a>."
     },
     "fr": {
-      "title": "Navigabilité — Fidji — en direct depuis SWOT",
-      "description": "Un indice de navigabilité pour 53 tronçons de rivière (Fidji), mis à jour dans votre navigateur à partir des derniers niveaux d'eau du satellite SWOT.",
-      "eyebrow": "Fidji · satellite SWOT",
-      "mapLabel": "Carte de l'indice de navigabilité — Fidji",
+      "title": "Navigabilité — Bassin des Fidji — en direct depuis SWOT",
+      "description": "Un indice de navigabilité pour 53 tronçons de rivière (Bassin des Fidji), mis à jour dans votre navigateur à partir des derniers niveaux d'eau du satellite SWOT.",
+      "eyebrow": "Bassin des Fidji · satellite SWOT",
+      "mapLabel": "Carte de l'indice de navigabilité — Bassin des Fidji",
       "otherBasin": "L'<a href=\"atlas.html\">atlas des bassins fluviaux</a>."
     }
   }

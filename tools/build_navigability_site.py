@@ -40,7 +40,7 @@ WHY = ["", "no SWOT data", "not downloaded", "never measured", "too few good lev
        "range too small", "too noisy"]
 N_RECENT = 8            # good levels kept per reach: the latest one is shown at once, the others judge new levels
 BUNDLED = ("congo", "amazon")                               # the basins whose outlines ship with the package
-BASINS = BUNDLED + tuple(navigation.ATLAS_BASINS)           # every basin with a page, the Congo and the Amazon first
+BASINS = BUNDLED + tuple(navigation.ATLAS_BASINS) + navigation.ATLAS_EXTRA           # every basin with a page, the Congo and the Amazon first
 PAGES = BASINS                                              # (kept for the tests: one page per basin)
 ATLAS = "atlas.html"
 TEMPLATE = SITE / "amazon.html"                             # the page every other basin's page is made from

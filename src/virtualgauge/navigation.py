@@ -78,6 +78,10 @@ REGIONS = {
                        ("Manaus", "Negro", 62281100021), ("Riberalta", "Beni", 62266300021),
                        ("Porto Velho", "Madeira", 62265300071), ("Itacoatiara", "Amazon", 62259000081),
                        ("Itaituba", "Tapajós", 62241500081), ("Santarém", "Amazon", 62251000011)]),
+    "fiji": dict(name=M("nv_region_fiji"), basin=552, main_start=55200000191, main_name=M("nv_main_fiji"),
+                 ports=[  # (name, river, SWOT reach): towns on the Rewa, Navua, Ba and Sigatoka rivers of Viti Levu
+                     ("Nausori", "Rewa", 55200000031), ("Navua", "Navua", 55200000631),
+                     ("Ba", "Ba", 55200000481), ("Sigatoka", "Sigatoka", 55200000363)]),
 }
 
 # The 30 largest river basins (and Fiji, added on request), each a set of Pfafstetter units of the SWORD reach index (the first 3 digits of a reach
@@ -91,8 +95,9 @@ ATLAS_BASINS = {
     "orinoco": (613, 615), "murray_darling": (563, 564, 568), "yukon": (812, 813), "danube": (226, 227),
     "mekong": (441, 442), "indus": (456,), "tigris_euphrates": (294,), "orange": (127, 128), "columbia": (782,),
     "kolyma": (351,), "yellow": (432,), "sao_francisco": (634, 635), "colorado": (771, 772, 774),
-    "fiji": (552,),
 }
+# Fiji is a basin of its own (REGIONS["fiji"], with its Rewa ports), also shown in the atlas.
+ATLAS_EXTRA = ("fiji",)
 for _key, _codes in ATLAS_BASINS.items():
     REGIONS[_key] = dict(name=M(f"nv_region_{_key}"), basin=_codes, ports=[])
 
