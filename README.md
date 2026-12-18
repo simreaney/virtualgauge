@@ -11,7 +11,7 @@ Bilingual (English / French) teaching material for hydrologists in national serv
 
 Matériel pédagogique bilingue (anglais / français) pour les hydrologues des services nationaux : construire des stations hydrométriques virtuelles à partir de vraies données ICESat-2 et SWOT, avec des exemples sur le **Congo à Kinshasa–Brazzaville (RD Congo)** et la **rivière Rewa (Fidji)**, six autres stations du bassin du Congo, neuf stations au **Botswana**, des exemples prêts sur tous les continents, et toute rivière du monde.
 
-## From satellite to discharge · Du satellite au débit
+## From satellite to water level · Du satellite au niveau d'eau
 
 The Congo at Kinshasa–Brazzaville, drawn from the bundled data with no internet connection. · Le Congo à Kinshasa–Brazzaville, tracé avec les données fournies, sans connexion internet.
 
@@ -20,18 +20,6 @@ SWOT (blue, from 2023) and ICESat-2 (orange, from 2019) combined into one record
 SWOT (bleu, depuis 2023) et ICESat-2 (orange, depuis 2019) réunis en une seule série de niveaux du fleuve.
 
 ![Congo at Kinshasa: water levels from SWOT and ICESat-2 · Congo à Kinshasa : niveaux SWOT et ICESat-2](docs/images/congo_levels.png)
-
-**2. Rating curve · Courbe de tarage** — `congo.rating(exclude_months=[3, 4, 5, 6])`\
-Each satellite level is paired with the GEOGloWS model discharge on the same day, and a curve Q = a·(h − h₀)ᵇ is fitted (NSE 0.88). March–June are left out (grey crosses) because the model is inconsistent with the river in those months. The grey band is the 95 % range of the curve.\
-Chaque niveau satellitaire est associé au débit du modèle GEOGloWS du même jour, puis on ajuste une courbe Q = a·(h − h₀)ᵇ (NSE 0,88). Les mois de mars à juin sont exclus (croix grises) car le modèle est incohérent ces mois-là. La bande grise est l'intervalle à 95 % de la courbe.
-
-<img alt="Rating curve for the Congo at Kinshasa · Courbe de tarage du Congo à Kinshasa" src="docs/images/congo_rating.png" width="80%">
-
-**3. Virtual discharge · Débit virtuel** — `congo.discharge()`\
-The curve turns every satellite level into a discharge (dots, with bars from the 95 % range), shown against the model (green line).\
-La courbe transforme chaque niveau satellitaire en débit (points, avec barres tirées de l'intervalle à 95 %), comparé au modèle (ligne verte).
-
-![Congo at Kinshasa: virtual discharge against the GEOGloWS model · Congo à Kinshasa : débit virtuel et modèle GEOGloWS](docs/images/congo_discharge.png)
 
 **Compare stations · Comparer des stations** — `vg.compare_stations(["okavango_mohembo", "okavango_seronga", "chobe_kasane", "zambezi_kazungula"])`\
 The Okavango's flood peaks at Mohembo in April and reaches Seronga, smaller, a month later; the Chobe and the Zambezi peak in May.\
@@ -43,7 +31,7 @@ La crue de l'Okavango culmine à Mohembo en avril et atteint Seronga, plus faibl
 
 | Notebook | For · Pour |
 |---|---|
-| `Virtual_River_Gauges_Student.ipynb` | **Students** — results first, one line of code per step, questions to discuss, widgets, maps of the Congo, Botswana and the world. Uses the `virtualgauge` package. · **Étudiants** — résultats d'abord, une ligne de code par étape, questions, widgets, cartes. |
+| `Virtual_River_Gauges_Student.ipynb` | **Students** — results first, one line of code per step, questions to discuss, widgets, water levels and maps of the Congo, Botswana and the world. Uses the `virtualgauge` package. · **Étudiants** — résultats d'abord, une ligne de code par étape, questions, widgets, niveaux d'eau et cartes. |
 | `SWOT_Flood_Depth_Student.ipynb` | **Students, English only** — map a flood with SWOT: draw an area, compare a pass before and after the flood, and get the newly flooded area, the rise of the water and the flood depth. Worked examples: the Congo at Kinshasa (2023–24) and the Okavango Delta (2025). · **Étudiants, en anglais uniquement** — cartographier une crue avec SWOT. |
 | `Congo_Navigability_Student.ipynb` | **Students, English or French** (the language of the computer, or chosen in the notebook) — download the SWOT levels of all 4,444 river reaches of the Congo basin, find each reach's lowest and highest recorded level, and map how navigable the rivers are today (0 = lowest water recorded, 100 = highest), along the main river, at the ports and through time; download the result as a GeoPackage for QGIS. · **Étudiants, en français ou en anglais** (la langue de l'ordinateur, ou au choix dans le notebook) — la navigabilité de tout le bassin du Congo avec SWOT, et le résultat en GeoPackage pour QGIS. |
 | `Virtual_River_Gauges_DRC_Fiji.ipynb` | **Trainers / advanced** — the full method with all the code. · **Formateurs / avancés** — la méthode complète avec tout le code. |
