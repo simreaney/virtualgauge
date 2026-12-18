@@ -100,9 +100,10 @@ def test_page_geopackage_opens_like_the_package(tmp_path, lang):
 
 
 SITE = ROOT / "docs" / "navigability"
-PAGES = {"index.html": "congo", "amazon.html": "amazon"}
-PAGES.update({f"{region}.html": region for region in navigation.ATLAS_BASINS})  # the other 28
+PAGES = {"congo.html": "congo", "amazon.html": "amazon"}
+PAGES.update({f"{region}.html": region for region in navigation.ATLAS_BASINS})  # the other 29 (Fiji included)
 ATLAS_PAGE = "atlas.html"
+FRONT_PAGE = "index.html"
 
 
 def _region(page):
@@ -122,12 +123,24 @@ def test_one_page_per_basin():
         assert _region(page) == region and region in navigation.REGIONS
         skeleton[name] = re.findall(r'\s(?:id|data-i18n(?:-html|-aria)?)="([^"]+)"', page)
         data = json.loads((SITE / "data" / f"{region}.json").read_text())
-        assert data["region"] == region and len(data["reaches"]["id"]) > 400
+        assert data["region"] == region and len(data["reaches"]["id"]) >= 40  # Fiji has the fewest
         assert {p["reach_id"] for p in data["ports"]} <= set(data["reaches"]["id"])
         outline = json.loads((SITE / "data" / f"{region}_countries.geojson").read_text())
         assert outline["type"] == "FeatureCollection" and len(outline["features"]) >= 1
     assert len(set(map(tuple, skeleton.values()))) == 1, "the pages differ in more than their basin's words"
-    assert sorted(p.name for p in SITE.glob("*.html")) == sorted([*PAGES, ATLAS_PAGE])
+    assert sorted(p.name for p in SITE.glob("*.html")) == sorted([*PAGES, ATLAS_PAGE, FRONT_PAGE])
+
+
+def test_front_page_links_every_page():
+    """The front page links to the atlas and to every basin page, and each link goes to a file that exists."""
+    import re
+    page = (SITE / FRONT_PAGE).read_text()
+    assert f'href="{ATLAS_PAGE}"' in page
+    for name in PAGES:
+        assert f'href="{name}"' in page, name
+    for href in re.findall(r'href="([^"#:]+)"', page):
+        assert (SITE / href).exists(), href
+    assert 'src="front.js"' in page and (SITE / "front.js").exists()
 
 
 def test_atlas_lists_every_basin():

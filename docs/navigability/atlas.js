@@ -1,4 +1,4 @@
-// The virtual atlas of the 30 largest river basins: their outlets on a world map (data/atlas.json, written by
+// The virtual atlas of the largest river basins (and Fiji): their outlets on a world map (data/atlas.json, written by
 // tools/build_navigability_site.py), each linked to its navigability page. In English or French, as the basin pages:
 // the table is written in both languages and the page's lang attribute shows one of them (style.css).
 import { pickLanguage, saveLanguage } from "./i18n.js";

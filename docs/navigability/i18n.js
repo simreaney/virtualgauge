@@ -172,14 +172,14 @@ export const REGION_STRINGS = {
       description: "How navigable are the rivers of the Amazon basin today? A navigability index for 16,957 river reaches, updated in your browser from the latest SWOT satellite water levels.",
       eyebrow: "Amazon basin · SWOT satellite",
       mapLabel: "Map of the navigability index of the Amazon basin",
-      otherBasin: 'The same map for the <a href="./">Congo basin</a>.',
+      otherBasin: 'The same map for the <a href="congo.html">Congo basin</a>.',
     },
     fr: {
       title: "Navigabilité du bassin de l'Amazone — en direct depuis SWOT",
       description: "Les rivières du bassin de l'Amazone sont-elles navigables aujourd'hui ? Un indice de navigabilité pour 16 957 tronçons de rivière, mis à jour dans votre navigateur à partir des derniers niveaux d'eau du satellite SWOT.",
       eyebrow: "Bassin de l'Amazone · satellite SWOT",
       mapLabel: "Carte de l'indice de navigabilité du bassin de l'Amazone",
-      otherBasin: 'La même carte pour le <a href="./">bassin du Congo</a>.',
+      otherBasin: 'La même carte pour le <a href="congo.html">bassin du Congo</a>.',
     },
   },
 };

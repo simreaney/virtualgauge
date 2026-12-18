@@ -80,7 +80,7 @@ REGIONS = {
                        ("Itaituba", "Tapajós", 62241500081), ("Santarém", "Amazon", 62251000011)]),
 }
 
-# The 30 largest river basins, each a set of Pfafstetter units of the SWORD reach index (the first 3 digits of a reach
+# The 30 largest river basins (and Fiji, added on request), each a set of Pfafstetter units of the SWORD reach index (the first 3 digits of a reach
 # ID, or 2 digits where the whole unit is one basin). Ranked by the drainage area at the outlet in that index; the
 # units merged into a basin are the ones whose outlet is on the same river (see tools/build_atlas.py).
 ATLAS_BASINS = {
@@ -91,6 +91,7 @@ ATLAS_BASINS = {
     "orinoco": (613, 615), "murray_darling": (563, 564, 568), "yukon": (812, 813), "danube": (226, 227),
     "mekong": (441, 442), "indus": (456,), "tigris_euphrates": (294,), "orange": (127, 128), "columbia": (782,),
     "kolyma": (351,), "yellow": (432,), "sao_francisco": (634, 635), "colorado": (771, 772, 774),
+    "fiji": (552,),
 }
 for _key, _codes in ATLAS_BASINS.items():
     REGIONS[_key] = dict(name=M(f"nv_region_{_key}"), basin=_codes, ports=[])

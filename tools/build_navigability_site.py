@@ -3,9 +3,10 @@
 Usage: python tools/build_navigability_site.py [basin ...] [cache folder] [--no-download] [--atlas-only]
        (default: every basin of the atlas, then the atlas; cache ./cache)
 
-Each basin has a page: index.html the Congo, amazon.html the Amazon, and one page for each of the other largest river
-basins (navigation.ATLAS_BASINS: <basin>.html, made from amazon.html). atlas.html is the virtual atlas of all thirty:
-a world map of their outlets and a table with each basin's area, reaches and index today.
+Each basin has a page: congo.html the Congo, amazon.html the Amazon, and one page for each of the other basins
+(navigation.ATLAS_BASINS: <basin>.html, made from amazon.html, Fiji included). atlas.html is the virtual atlas of all of
+them: a world map of their outlets and a table with each basin's area, reaches and index today. index.html is the
+front page that links to the atlas and to every basin.
 
 This tool does the slow part once: it downloads (or updates) the whole SWOT record of each basin (about 10 minutes for
 the Congo, 45 for the Amazon, a few minutes for the smaller basins), cleans it and writes, for every reach, its place on
@@ -152,13 +153,13 @@ def basin_strings(name, n):
                                "reaches, updated in your browser from the latest SWOT satellite water levels."),
                "eyebrow": f"{en} · SWOT satellite",
                "mapLabel": f"Map of the navigability index of the {en}",
-               "otherBasin": 'The <a href="atlas.html">atlas of the 30 largest basins</a>.'},
+               "otherBasin": 'The <a href="atlas.html">atlas of the river basins</a>.'},
         "fr": {"title": f"Navigabilité — {fr} — en direct depuis SWOT",
                "description": (f"Un indice de navigabilité pour {_fr_count(n)} tronçons de rivière ({fr}), mis à jour "
                                "dans votre navigateur à partir des derniers niveaux d'eau du satellite SWOT."),
                "eyebrow": f"{fr} · satellite SWOT",
                "mapLabel": f"Carte de l'indice de navigabilité — {fr}",
-               "otherBasin": 'L\'<a href="atlas.html">atlas des 30 plus grands bassins</a>.'},
+               "otherBasin": 'L\'<a href="atlas.html">atlas des bassins fluviaux</a>.'},
     }
 
 
@@ -175,7 +176,7 @@ def write_page(region, strings):
         ('<p class="eyebrow" data-i18n="eyebrow">Amazon basin · SWOT satellite</p>',
          f'<p class="eyebrow" data-i18n="eyebrow">{en["eyebrow"]}</p>'),
         ('aria-label="Map of the navigability index of the Amazon basin"', f'aria-label="{en["mapLabel"]}"'),
-        ('<p data-i18n-html="otherBasin">The same map for the <a href="./">Congo basin</a>.</p>',
+        ('<p data-i18n-html="otherBasin">The same map for the <a href="congo.html">Congo basin</a>.</p>',
          f'<p data-i18n-html="otherBasin">{en["otherBasin"]}</p>'),
     ]
     for old, new in swaps:
@@ -211,10 +212,10 @@ def atlas_entry(survey, region):
 
 
 ATLAS_TEXT = {
-    "en": dict(title="The 30 largest river basins", eyebrow="Virtual atlas · SWOT satellite",
+    "en": dict(title="The 30 largest river basins, and Fiji", eyebrow="Virtual atlas · SWOT satellite",
                lede=("Each basin has its own navigability map, the same as the Congo's: every river reach coloured by "
                      "how high the water is today, between its lowest and highest level recorded by SWOT since 2023."),
-               map="Map of the outlets of the 30 basins; the colour is the median index today",
+               map="Map of the outlets of the 31 basins; the colour is the median index today",
                rank="Rank", basin="Basin", outlet="Outlet", area="Area (km²)", reaches="Reaches",
                index="Median index", levels="SWOT since", none="no index",
                note=("The basins are the largest river basins of the SWORD reach database, ranked by the drainage area at "
@@ -222,11 +223,11 @@ ATLAS_TEXT = {
                      "map, judged in the browser with SWOT levels from Hydrocron. Data: SWOT L2 HR RiverSP Version D "
                      "(NASA/CNES, PO.DAAC); river network: SWORD v17b; country outlines: Natural Earth (public domain)."),
                ),
-    "fr": dict(title="Les 30 plus grands bassins fluviaux", eyebrow="Atlas virtuel · satellite SWOT",
+    "fr": dict(title="Les 30 plus grands bassins fluviaux, et Fidji", eyebrow="Atlas virtuel · satellite SWOT",
                lede=("Chaque bassin a sa carte de navigabilité, comme celle du Congo : chaque tronçon est coloré selon "
                      "le niveau de l'eau aujourd'hui, entre son niveau le plus bas et le plus haut enregistrés par SWOT "
                      "depuis 2023."),
-               map="Carte des exutoires des 30 bassins ; la couleur est l'indice médian aujourd'hui",
+               map="Carte des exutoires des 31 bassins ; la couleur est l'indice médian aujourd'hui",
                rank="Rang", basin="Bassin", outlet="Exutoire", area="Superficie (km²)", reaches="Tronçons",
                index="Indice médian", levels="SWOT depuis", none="pas d'indice",
                note=("Les bassins sont les plus grands bassins fluviaux de la base de tronçons SWORD, classés par la "
@@ -248,7 +249,7 @@ def write_atlas(entries):
     entries = sorted(entries, key=lambda e: -e["area_km2"])
     for rank, e in enumerate(entries, 1):
         e["rank"] = rank
-        e["href"] = "index.html" if e["key"] == "congo" else f"{e['key']}.html"
+        e["href"] = f"{e['key']}.html"
     (SITE / "data" / "atlas.json").write_text(json.dumps({"basins": entries, "bands": _atlas_bands()},
                                                          ensure_ascii=False, separators=(",", ":")))
     t_en, t_fr = ATLAS_TEXT["en"], ATLAS_TEXT["fr"]
@@ -301,6 +302,7 @@ def write_atlas(entries):
     </div>
     <h1>{_bi(t_en["title"], t_fr["title"])}</h1>
     <p class="lede">{_bi(t_en["lede"], t_fr["lede"])}</p>
+    <p class="home"><a href="index.html">{_bi("← Front page", "← Accueil")}</a></p>
   </header>
   <section class="atlas-map-wrap">
     <div id="atlas-map" role="img" aria-label="{t_en["map"]}"></div>
@@ -322,6 +324,93 @@ def write_atlas(entries):
 </html>
 """
     (SITE / ATLAS).write_text(page)
+
+
+FRONT_TEXT = {
+    "en": dict(title="Navigable rivers from space", eyebrow="Virtual atlas · SWOT satellite",
+               lede=("SWOT is a satellite that measures the water surface of the rivers, again and again, since July 2023. "
+                     "For each river reach, the navigability index says where today's water level stands between the lowest "
+                     "and the highest level SWOT has recorded: 0 is the lowest, 100 the highest."),
+               open="Open the virtual atlas", basins="The basins",
+               basins_note="Each basin has its own map, the same as the Congo's. Largest first.",
+               reaches="reaches", index="index", none="no index",
+               about="How to read it",
+               about_text=("The index does not measure the depth of the water, nor whether a particular boat can pass. "
+                           "It compares each reach with its own record."),
+               credits=("Levels: SWOT L2 HR RiverSP reach product, Version D (NASA/CNES, PO.DAAC), through Hydrocron. "
+                        "River network: SWORD v17b. Made with virtualgauge.")),
+    "fr": dict(title="Rivières navigables vues de l'espace", eyebrow="Atlas virtuel · satellite SWOT",
+               lede=("SWOT est un satellite qui mesure la surface de l'eau des rivières, encore et encore, depuis juillet 2023. "
+                     "Pour chaque tronçon, l'indice de navigabilité dit où se situe le niveau d'eau d'aujourd'hui entre le plus "
+                     "bas et le plus haut niveau enregistrés par SWOT : 0 est le plus bas, 100 le plus haut."),
+               open="Ouvrir l'atlas virtuel", basins="Les bassins",
+               basins_note="Chaque bassin a sa propre carte, comme celle du Congo. Du plus grand au plus petit.",
+               reaches="tronçons", index="indice", none="pas d'indice",
+               about="Comment la lire",
+               about_text=("L'indice ne mesure pas la profondeur de l'eau, ni si un bateau donné peut passer. "
+                           "Il compare chaque tronçon à son propre historique."),
+               credits=("Niveaux : produit SWOT L2 HR RiverSP, version D (NASA/CNES, PO.DAAC), via Hydrocron. "
+                        "Réseau : SWORD v17b. Réalisé avec virtualgauge.")),
+}
+
+
+def write_front(entries):
+    """index.html: the front page. Every basin of the atlas, largest first, each linked to its page."""
+    t_en, t_fr = FRONT_TEXT["en"], FRONT_TEXT["fr"]
+    cards = []
+    for e in entries:
+        en, fr = e["name"]["en"], e["name"]["fr"]
+        if e["median"] is None:
+            index = _bi(t_en["none"], t_fr["none"])
+        else:
+            index = _bi(f'{t_en["index"]} {e["median"]:.0f}', f'{t_fr["index"]} {e["median"]:.0f}')
+        area = f"{e['area_km2']:,.0f}".replace(",", " ")
+        reaches = f"{e['reaches']:,}".replace(",", " ")
+        meta = _bi(f"{area} km² · {reaches} {t_en['reaches']}", f"{area} km² · {_fr_count(e['reaches'])} {t_fr['reaches']}")
+        cards.append(f'      <li><a href="{e["href"]}">{_bi(en, fr)}<small>{meta} · {index}</small></a></li>')
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t_en["title"]} · {t_fr["title"]}</title>
+<meta name="description" content="{t_en["lede"]}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5cab'/%3E%3Cpath d='M5 21c4-6 7-6 11 0s7 6 11 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M5 13c4-6 7-6 11 0s7 6 11 0' fill='none' stroke='%2386b6ef' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="atlas-page front-page">
+<main class="atlas front">
+  <header class="atlas-head">
+    <div class="head-top">
+      <p class="eyebrow">{_bi(t_en["eyebrow"], t_fr["eyebrow"])}</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+        <button data-lang="fr" aria-pressed="false" lang="fr" title="Français">FR</button>
+      </div>
+    </div>
+    <h1>{_bi(t_en["title"], t_fr["title"])}</h1>
+    <p class="lede">{_bi(t_en["lede"], t_fr["lede"])}</p>
+    <p class="front-actions"><a class="button" href="atlas.html">{_bi(t_en["open"], t_fr["open"])}</a></p>
+  </header>
+  <section class="front-basins" aria-labelledby="h-basins">
+    <h2 id="h-basins">{_bi(t_en["basins"], t_fr["basins"])}</h2>
+    <p class="hint">{_bi(t_en["basins_note"], t_fr["basins_note"])}</p>
+    <ul class="front-grid">
+{chr(10).join(cards)}
+    </ul>
+  </section>
+  <section class="front-about" aria-labelledby="h-about">
+    <h2 id="h-about">{_bi(t_en["about"], t_fr["about"])}</h2>
+    <p>{_bi(t_en["about_text"], t_fr["about_text"])}</p>
+    <p class="hint">{_bi(t_en["credits"], t_fr["credits"])} <a href="https://github.com/simreaney/virtualgauge">GitHub</a></p>
+  </section>
+</main>
+<script type="module" src="front.js"></script>
+</body>
+</html>
+"""
+    (SITE / "index.html").write_text(page)
 
 
 def _atlas_bands():
@@ -364,6 +453,7 @@ def main(regions=BASINS, cache="cache", download=True):
             write_page(region, strings[region])
     write_strings(strings)
     write_atlas(entries)
+    write_front(sorted(entries, key=lambda e: -e["area_km2"]))
 
 
 if __name__ == "__main__":

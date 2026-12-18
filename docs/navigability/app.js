@@ -1,6 +1,6 @@
 // Navigability index of a river basin: draws the pre-processed river network (data/<region>.json, written by
 // tools/build_navigability_site.py), then asks Hydrocron for the SWOT levels measured since that snapshot.
-// The basin is the page's <html data-region="…">: index.html is the Congo, amazon.html the Amazon.
+// The basin is the page's <html data-region="…">: congo.html is the Congo, amazon.html the Amazon.
 // In English or French (i18n.js); the index on the map can be saved as a GeoPackage for QGIS (gpkg.js).
 import { DAY, parseLevels, screen, judge, indexAt, unpack } from "./core.js";
 import { pickLanguage, saveLanguage, translator } from "./i18n.js";

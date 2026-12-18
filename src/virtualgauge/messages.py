@@ -437,6 +437,7 @@ MESSAGES = {
     "nv_region_yellow": ("Yellow River basin", "Bassin du fleuve Jaune"),
     "nv_region_sao_francisco": ("São Francisco basin", "Bassin du São Francisco"),
     "nv_region_colorado": ("Colorado basin", "Bassin du Colorado"),
+    "nv_region_fiji": ("Fiji", "Fidji"),
     "nv_main_amazon": ("the Ucayali and the Amazon", "de l'Ucayali et de l'Amazone"),
     "nv_main_default": ("the main river", "du cours principal"),
     # download · téléchargement
